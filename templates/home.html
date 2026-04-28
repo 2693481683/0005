@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}校园公共设施运维管理系统{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center min-vh-100">
+    <div class="col-lg-8 text-center">
+        <div class="mb-5">
+            <i class="fa fa-cogs text-primary" style="font-size: 80px;"></i>
+        </div>
+        <h1 class="display-4 mb-4">校园公共设施运维管理系统</h1>
+        <p class="lead text-muted mb-5">
+            实现校园公共设施全流程闭环管理，包含采购报备、入库建档、区域分配、
+            临时借用调拨、故障报修维修、老旧报废处置全流程审批留痕。
+        </p>
+        
+        <div class="row mb-5">
+            <div class="col-md-3 mb-3">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <i class="fa fa-shopping-cart text-primary fa-2x mb-3"></i>
+                        <h5>采购报备</h5>
+                        <p class="text-muted small">在线采购申请与审批</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <i class="fa fa-warehouse text-success fa-2x mb-3"></i>
+                        <h5>库存管理</h5>
+                        <p class="text-muted small">入库建档与库存跟踪</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <i class="fa fa-wrench text-warning fa-2x mb-3"></i>
+                        <h5>维修管理</h5>
+                        <p class="text-muted small">故障报修与维修记录</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <i class="fa fa-chart-bar text-info fa-2x mb-3"></i>
+                        <h5>统计分析</h5>
+                        <p class="text-muted small">盘点统计与报表分析</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        {% if not user.is_authenticated %}
+        <div>
+            <a href="{% url 'users:login' %}" class="btn btn-primary btn-lg px-5">
+                <i class="fa fa-sign-in mr-2"></i>登录系统
+            </a>
+        </div>
+        {% else %}
+        <div>
+            <a href="{% url 'dashboard' %}" class="btn btn-primary btn-lg px-5">
+                <i class="fa fa-dashboard mr-2"></i>进入工作台
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

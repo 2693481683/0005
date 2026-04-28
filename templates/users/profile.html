@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+
+{% block title %}个人资料 - 校园公共设施运维管理系统{% endblock %}
+
+{% block page_title %}个人资料{% endblock %}
+
+{% block breadcrumb_items %}
+<li class="breadcrumb-item active">个人资料</li>
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-4 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h6 class="m-0 font-weight-bold text-primary">个人信息</h6>
+            </div>
+            <div class="card-body text-center">
+                <div class="mb-4">
+                    {% if user.avatar %}
+                    <img src="{{ user.avatar.url }}" 
+                         class="rounded-circle img-thumbnail" 
+                         style="width: 150px; height: 150px; object-fit: cover;">
+                    {% else %}
+                    <div class="rounded-circle bg-secondary text-white d-flex align-items-center justify-content-center mx-auto"
+                         style="width: 150px; height: 150px; font-size: 48px;">
+                        {{ user.username|first|upper }}
+                    </div>
+                    {% endif %}
+                </div>
+                <h4>{{ user.get_full_name|default:user.username }}</h4>
+                <p class="text-muted">{{ user.get_role_display }}</p>
+                {% if user.department %}
+                <p class="text-muted"><i class="fa fa-building mr-2"></i>{{ user.department.name }}</p>
+                {% endif %}
+                <div class="d-grid gap-2 mt-4">
+                    <a href="{% url 'users:profile_edit' %}" class="btn btn-primary">
+                        <i class="fa fa-edit mr-2"></i>编辑资料
+                    </a>
+                    <a href="{% url 'users:password_change' %}" class="btn btn-outline-secondary">
+                        <i class="fa fa-key mr-2"></i>修改密码
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-8">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h6 class="m-0 font-weight-bold text-primary">详细信息</h6>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <tbody>
+                            <tr>
+                                <th style="width: 150px;">用户名</th>
+                                <td>{{ user.username }}</td>
+                            </tr>
+                            <tr>
+                                <th>姓名</th>
+                                <td>{{ user.get_full_name|default:'未填写' }}</td>
+                            </tr>
+                            <tr>
+                                <th>角色</th>
+                                <td>
+                                    <span class="badge bg-primary">{{ user.get_role_display }}</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>部门</th>
+                                <td>{{ user.department.name|default:'未分配' }}</td>
+                            </tr>
+                            <tr>
+                                <th>邮箱</th>
+                                <td>{{ user.email|default:'未填写' }}</td>
+                            </tr>
+                            <tr>
+                                <th>联系电话</th>
+                                <td>{{ user.phone|default:'未填写' }}</td>
+                            </tr>
+                            <tr>
+                                <th>注册时间</th>
+                                <td>{{ user.date_joined|date:'Y-m-d H:i' }}</td>
+                            </tr>
+                            <tr>
+                                <th>最后登录</th>
+                                <td>{{ user.last_login|date:'Y-m-d H:i'|default:'从未登录' }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <h6 class="m-0 font-weight-bold text-primary">权限说明</h6>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info">
+                    <h5><i class="fa fa-info-circle mr-2"></i>当前角色：{{ user.get_role_display }}</h5>
+                    <p class="mb-0">
+                        {% if user.is_admin %}
+                        您拥有系统管理员权限，可以管理系统所有功能和数据。
+                        {% elif user.is_department_head %}
+                        您拥有部门负责人权限，可以审批本部门的相关申请。
+                        {% elif user.is_area_manager %}
+                        您拥有区域负责人权限，可以管理负责区域的设施和审批相关申请。
+                        {% elif user.is_maintenance %}
+                        您拥有维修人员权限，可以查看和处理维修任务。
+                        {% elif user.is_warehouse %}
+                        您拥有仓库管理员权限，可以管理库存和出入库操作。
+                        {% elif user.is_finance %}
+                        您拥有财务人员权限，可以查看预算和处理采购付款。
+                        {% else %}
+                        您拥有普通员工权限，可以申请采购、借用、报修等功能。
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
