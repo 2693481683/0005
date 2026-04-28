@@ -21,6 +21,8 @@ urlpatterns = [
     path('inspection/', include('apps.inspection.urls')),
     path('notifications/', include('apps.notifications.urls')),
     path('approval/', include('apps.approval.urls')),
+    path('iot/', include('apps.iot.urls')),
+    path('analytics/', include('apps.analytics.urls')),
 ]
 
 if settings.DEBUG:

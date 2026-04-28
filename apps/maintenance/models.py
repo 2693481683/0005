@@ -131,6 +131,24 @@ class MaintenanceRequest(TimeStampedModel, StatusMixin):
     is_emergency = models.BooleanField(_('是否紧急维修'), default=False)
     is_warranty = models.BooleanField(_('是否保修期内'), default=False)
     
+    is_auto_generated = models.BooleanField(_('是否自动生成'), default=False)
+    auto_generation_source = models.CharField(
+        _('自动生成来源'),
+        max_length=50,
+        blank=True,
+        null=True,
+        help_text=_('如：ai_prediction, sensor_anomaly, schedule')
+    )
+    
+    related_prediction = models.ForeignKey(
+        'iot.AIPrediction',
+        on_delete=models.SET_NULL,
+        related_name='maintenance_requests',
+        verbose_name=_('关联AI预测'),
+        blank=True,
+        null=True
+    )
+    
     remarks = models.TextField(_('备注'), blank=True, null=True)
 
     class Meta:

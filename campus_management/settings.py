@@ -34,6 +34,8 @@ INSTALLED_APPS = [
     'apps.inspection',
     'apps.notifications',
     'apps.approval',
+    'apps.iot',
+    'apps.analytics',
 ]
 
 MIDDLEWARE = [
